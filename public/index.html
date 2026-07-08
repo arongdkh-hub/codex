@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>文件整理助手</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="toolbar" aria-label="文件夹操作">
+        <div class="title-block">
+          <h1>文件整理助手</h1>
+          <p>选择一个文件夹，先预览，再按类型移动第一层文件。</p>
+        </div>
+        <form id="scanForm" class="path-form">
+          <label for="folderPath">文件夹路径</label>
+          <div class="path-row">
+            <input id="folderPath" name="folderPath" type="text" autocomplete="off" placeholder="例如 D:\Downloads\Test">
+            <button id="scanButton" type="submit">扫描</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="status-line" aria-live="polite">
+        <span id="statusText">等待扫描。</span>
+        <button id="executeButton" type="button" disabled>执行整理</button>
+      </section>
+
+      <section class="table-wrap" aria-label="整理预览">
+        <table id="previewTable">
+          <thead>
+            <tr>
+              <th>原文件</th>
+              <th>分类</th>
+              <th>目标文件夹</th>
+              <th>目标文件名</th>
+            </tr>
+          </thead>
+          <tbody id="previewBody">
+            <tr>
+              <td colspan="4" class="empty">暂无预览。</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="resultPanel" class="result-panel" aria-live="polite"></section>
+    </main>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
